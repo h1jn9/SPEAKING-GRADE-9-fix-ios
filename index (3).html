@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Kiểm Tra Nói Cuối Kỳ I - Tiếng Anh 9</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        /* Hiệu ứng sóng âm khi đang đọc */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .speaking-active {
+            animation: pulse-ring 1.5s infinite;
+            border-color: #3b82f6 !important;
+            background-color: #eff6ff !important;
+        }
+        .speaking-active-b {
+            animation: pulse-ring 1.5s infinite;
+            border-color: #ec4899 !important;
+            background-color: #fdf2f8 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 text-white shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold tracking-wider uppercase mb-2">
+                        Lớp 9A12, 9A13 • Cuối Kỳ I
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        <i class="fa-solid fa-headphones-simple mr-2"></i>Luyện Nói Tiếng Anh 9
+                    </h1>
+                    <p class="text-blue-100 text-sm mt-1">Bấm vào từng câu thoại để nghe phát âm chuẩn với 2 giọng đọc A & B</p>
+                </div>
+                
+                <!-- Tốc độ đọc & Tự động phát -->
+                <div class="flex flex-wrap items-center gap-3 bg-white/10 p-3 rounded-xl backdrop-blur-sm">
+                    <div class="flex items-center gap-2">
+                        <label for="rateSelect" class="text-xs font-medium text-blue-100">Tốc độ:</label>
+                        <select id="rateSelect" class="bg-white text-slate-800 text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none">
+                            <option value="0.65">Rất chậm (0.65x)</option>
+                            <option value="0.8" selected>Chậm - Dễ nghe (0.8x)</option>
+                            <option value="0.95">Vừa phải (0.95x)</option>
+                            <option value="1.1">Nhanh (1.1x)</option>
+                        </select>
+                    </div>
+                    <button id="playAllBtn" onclick="togglePlayAll()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-play" id="playAllIcon"></i>
+                        <span id="playAllText">Nghe cả bài</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+
+        <!-- Bảng điều khiển: Chọn Chủ Đề & Nhập Tên -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- Chọn Chủ Đề (2 Tabs) -->
+                <div class="lg:col-span-7 space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">1. Chọn chủ đề ôn tập:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button id="tab-unit4" onclick="switchTopic('unit4')" class="topic-btn active flex items-center gap-3 p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 transition text-left">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0">
+                                U4
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm">UNIT 4</div>
+                                <div class="text-xs text-indigo-700 font-medium">Remembering The Past</div>
+                            </div>
+                        </button>
+
+                        <button id="tab-unit5" onclick="switchTopic('unit5')" class="topic-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white text-slate-700 transition text-left">
+                            <div class="w-10 h-10 rounded-lg bg-slate-200 text-slate-600 flex items-center justify-center font-bold shrink-0" id="u5-badge">
+                                U5
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm">UNIT 5</div>
+                                <div class="text-xs text-slate-500 font-medium">Our Experiences</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nhập tên học sinh A & B để điền vào chỗ trống -->
+                <div class="lg:col-span-5 space-y-2 border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Điền tên học sinh (Tùy chọn):</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs font-semibold text-blue-600 block mb-1">
+                                <i class="fa-solid fa-user-tie mr-1"></i>Học sinh A (Nam)
+                            </label>
+                            <input type="text" id="nameAInput" value="Minh" oninput="updateNames()" placeholder="Tên bạn A..." 
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-pink-600 block mb-1">
+                                <i class="fa-solid fa-user-graduate mr-1"></i>Học sinh B (Nữ)
+                            </label>
+                            <input type="text" id="nameBInput" value="Lan" oninput="updateNames()" placeholder="Tên bạn B..." 
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cấu hình giọng đọc (Voice Selector) -->
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="font-bold text-slate-500 uppercase tracking-wider">Cấu hình 2 giọng đọc:</span>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
+                        <span class="font-semibold text-slate-700">Giọng A:</span>
+                        <select id="voiceASelect" class="bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 max-w-[180px] truncate"></select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-pink-500 inline-block"></span>
+                        <span class="font-semibold text-slate-700">Giọng B:</span>
+                        <select id="voiceBSelect" class="bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 max-w-[180px] truncate"></select>
+                    </div>
+                </div>
+                <div class="text-slate-400 italic">
+                    * Bấm vào thẻ câu thoại bất kỳ để nghe
+                </div>
+            </div>
+        </div>
+
+        <!-- Tiêu đề chủ đề đang chọn -->
+        <div class="flex items-center justify-between">
+            <h2 id="currentTopicTitle" class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                UNIT 4: REMEMBERING THE PAST
+            </h2>
+            <span id="voiceStatus" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-200 text-slate-600 hidden">
+                <i class="fa-solid fa-volume-high fa-beat mr-1 text-indigo-600"></i> Đang phát âm...
+            </span>
+        </div>
+
+        <!-- Danh sách hội thoại 2 cột A & B -->
+        <div id="dialogueContainer" class="space-y-4">
+            <!-- Nội dung sẽ được render bằng JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500">
+            Tài liệu ôn kiểm tra nói Cuối Kỳ I - Tiếng Anh 9 (Lớp 9A12, 9A13) • Hỗ trợ phát âm tự động trên trình duyệt
+        </div>
+    </footer>
+
+    <!-- Hộp thông báo lỗi tùy chỉnh (Thay thế alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-info text-amber-400"></i>
+        <span id="toastMessage">Thông báo</span>
+    </div>
+
+    <script>
+        // Dữ liệu hội thoại chuẩn xác từ file đề cương của giáo viên
+        const curriculumData = {
+            unit4: {
+                title: "UNIT 4: REMEMBERING THE PAST",
+                pairs: [
+                    {
+                        a: { template: "Hello, {nameB}.", speakTemplate: "Hello, {nameB}." },
+                        b: { template: "Hi, {nameA}.", speakTemplate: "Hi, {nameA}." }
+                    },
+                    {
+                        a: { template: "How are you?", speakTemplate: "How are you?" },
+                        b: { template: "I am fine.", speakTemplate: "I am fine." }
+                    },
+                    {
+                        a: { template: "What is your hobby?", speakTemplate: "What is your hobby?" },
+                        b: { template: "I like cooking. And you?", speakTemplate: "I like cooking. And you?" }
+                    },
+                    {
+                        a: { template: "I like watching TV.", speakTemplate: "I like watching TV." },
+                        b: { template: "Nice!", speakTemplate: "Nice!" }
+                    },
+                    {
+                        a: { template: "When did students have lessons in the past?", speakTemplate: "When did students have lessons in the past?" },
+                        b: { template: "They had lessons in the morning only.", speakTemplate: "They had lessons in the morning only." }
+                    },
+                    {
+                        a: { template: "What subjects did they study at school?", speakTemplate: "What subjects did they study at school?" },
+                        b: { template: "They studied Maths, Literature, History, Geography and English.", speakTemplate: "They studied Maths, Literature, History, Geography and English." }
+                    },
+                    {
+                        a: { template: "What did students often do during their leisure time?", speakTemplate: "What did students often do during their leisure time?" },
+                        b: { template: "They often played hide-and-seek, tug of war, skipping, and playing marbles.", speakTemplate: "They often played hide-and-seek, tug of war, skipping, and playing marbles." }
+                    },
+                    {
+                        a: { template: "How long did their summer holiday last?", speakTemplate: "How long did their summer holiday last?" },
+                        b: { template: "It lasted about three months.", speakTemplate: "It lasted about three months." }
+                    },
+                    {
+                        a: { template: "How did students travel to school?", speakTemplate: "How did students travel to school?" },
+                        b: { template: "They walked barefoot / went to school on foot.", speakTemplate: "They walked barefoot, or went to school on foot." }
+                    },
+                    {
+                        a: { template: "I think life in the past was simple but interesting.", speakTemplate: "I think life in the past was simple but interesting." },
+                        b: { template: "Yes, people were happy with what they had.", speakTemplate: "Yes, people were happy with what they had." }
+                    }
+                ]
+            },
+            unit5: {
+                title: "UNIT 5: OUR EXPERIENCES",
+                pairs: [
+                    {
+                        a: { template: "Hello! My name is {nameA}. What's your name?", speakTemplate: "Hello! My name is {nameA}. What's your name?" },
+                        b: { template: "Hi! I'm {nameB}. Nice to meet you.", speakTemplate: "Hi! I'm {nameB}. Nice to meet you." }
+                    },
+                    {
+                        a: { template: "Nice to meet you, too. What do you like doing in your free time?", speakTemplate: "Nice to meet you, too. What do you like doing in your free time?" },
+                        b: { template: "I like listening to music. And you?", speakTemplate: "I like listening to music. And you?" }
+                    },
+                    {
+                        a: { template: "I enjoy reading books.", speakTemplate: "I enjoy reading books." },
+                        b: { template: "Great!", speakTemplate: "Great!" }
+                    },
+                    {
+                        a: { template: "What was your most unforgettable experience?", speakTemplate: "What was your most unforgettable experience?" },
+                        b: { template: "My most unforgettable experience was a trip to Da Lat.", speakTemplate: "My most unforgettable experience was a trip to Da Lat." }
+                    },
+                    {
+                        a: { template: "Where did you go?", speakTemplate: "Where did you go?" },
+                        b: { template: "I went to Da Lat with my family.", speakTemplate: "I went to Da Lat with my family." }
+                    },
+                    {
+                        a: { template: "What did you do there?", speakTemplate: "What did you do there?" },
+                        b: { template: "I visited some beautiful places, took photos and enjoyed delicious food.", speakTemplate: "I visited some beautiful places, took photos and enjoyed delicious food." }
+                    },
+                    {
+                        a: { template: "Who did you go with?", speakTemplate: "Who did you go with?" },
+                        b: { template: "I went with my parents and my brother.", speakTemplate: "I went with my parents and my brother." }
+                    },
+                    {
+                        a: { template: "How was your experience?", speakTemplate: "How was your experience?" },
+                        b: { template: "It was wonderful and exciting. I really enjoyed the trip.", speakTemplate: "It was wonderful and exciting. I really enjoyed the trip." }
+                    },
+                    {
+                        a: { template: "That sounds great!", speakTemplate: "That sounds great!" },
+                        b: { template: "Thank you. Goodbye!", speakTemplate: "Thank you. Goodbye!" }
+                    },
+                    {
+                        a: { template: "Goodbye!", speakTemplate: "Goodbye!" },
+                        b: null // Cột B trống ở dòng cuối cùng theo tài liệu
+                    }
+                ]
+            }
+        };
+
+        let currentTopic = 'unit4';
+        let voices = [];
+        let isPlayingAll = false;
+        let playAllQueue = [];
+        let currentPlayIndex = 0;
+
+        // Hiển thị thông báo nhỏ
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Khởi tạo danh sách giọng đọc tiếng Anh từ trình duyệt
+        function loadVoices() {
+            const allVoices = window.speechSynthesis.getVoices();
+            // Lọc ưu tiên giọng tiếng Anh
+            voices = allVoices.filter(v => v.lang.includes('en'));
+            if (voices.length === 0) voices = allVoices;
+
+            const selectA = document.getElementById('voiceASelect');
+            const selectB = document.getElementById('voiceBSelect');
+            
+            selectA.innerHTML = '';
+            selectB.innerHTML = '';
+
+            if (voices.length === 0) {
+                const opt = document.createElement('option');
+                opt.textContent = "Giọng mặc định hệ thống";
+                selectA.appendChild(opt.cloneNode(true));
+                selectB.appendChild(opt);
+                return;
+            }
+
+            voices.forEach((voice, index) => {
+                const label = `${voice.name} (${voice.lang})`;
+                const optA = new Option(label, index);
+                const optB = new Option(label, index);
+                selectA.add(optA);
+                selectB.add(optB);
+            });
+
+            // Tự động chọn 2 giọng trẻ trung khác nhau (1 Nam, 1 Nữ nếu có)
+            let maleIndex = voices.findIndex(v => /guy|andrew|ryan|liam|christopher|daniel|alex|google uk english male/i.test(v.name));
+            if (maleIndex === -1) maleIndex = voices.findIndex(v => /david|mark|james/i.test(v.name));
+
+            let femaleIndex = voices.findIndex(v => /jenny|aria|ana|sonia|libby|samantha|victoria|google us english/i.test(v.name));
+            if (femaleIndex === -1) femaleIndex = voices.findIndex(v => /zira|hazel|karen/i.test(v.name));
+
+            if (maleIndex === -1) maleIndex = 0;
+            if (femaleIndex === -1) femaleIndex = voices.length > 1 ? 1 : 0;
+            if (maleIndex === femaleIndex && voices.length > 1) {
+                femaleIndex = (maleIndex + 1) % voices.length;
+            }
+
+            selectA.value = maleIndex;
+            selectB.value = femaleIndex;
+        }
+
+        // Đăng ký sự kiện load voices
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        } else {
+            showToast("Trình duyệt của bạn không hỗ trợ đọc văn bản tự động.");
+        }
+
+        // Thay thế tên học sinh vào mẫu câu
+        function formatText(template) {
+            const nameA = document.getElementById('nameAInput').value.trim() || "Minh";
+            const nameB = document.getElementById('nameBInput').value.trim() || "Lan";
+            return template
+                .replace(/{nameA}/g, nameA)
+                .replace(/{nameB}/g, nameB);
+        }
+
+        // Xóa trạng thái highlight đang đọc
+        function clearActiveHighlights() {
+            document.querySelectorAll('.dialogue-card').forEach(el => {
+                el.classList.remove('speaking-active', 'speaking-active-b');
+            });
+            document.getElementById('voiceStatus').classList.add('hidden');
+        }
+
+        // Hàm đọc một câu thoại
+        function speakLine(role, rowIndex, isChain = false) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Trình duyệt không hỗ trợ chức năng đọc!");
+                return;
+            }
+
+            // Nếu bấm lẻ thì dừng chế độ đọc cả bài
+            if (!isChain && isPlayingAll) {
+                stopPlayAll();
+            }
+
+            window.speechSynthesis.cancel();
+            clearActiveHighlights();
+
+            const pair = curriculumData[currentTopic].pairs[rowIndex];
+            const item = role === 'A' ? pair.a : pair.b;
+            if (!item) return;
+
+            const textToSpeak = formatText(item.speakTemplate);
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'en-US';
+            utterance.rate = parseFloat(document.getElementById('rateSelect').value);
+
+            // Gán giọng đọc khác nhau cho A và B
+            const selectEl = document.getElementById(role === 'A' ? 'voiceASelect' : 'voiceBSelect');
+            const selectedVoiceIndex = parseInt(selectEl.value);
+
+            if (voices.length > 0 && !isNaN(selectedVoiceIndex) && voices[selectedVoiceIndex]) {
+                utterance.voice = voices[selectedVoiceIndex];
+                // Tăng nhẹ pitch để tạo chất giọng trẻ trung như học sinh lớp 9
+                if (voices.length === 1 || document.getElementById('voiceASelect').value === document.getElementById('voiceBSelect').value) {
+                    utterance.pitch = role === 'A' ? 1.05 : 1.35;
+                } else {
+                    utterance.pitch = role === 'A' ? 1.1 : 1.25;
+                }
+            } else {
+                utterance.pitch = role === 'A' ? 1.05 : 1.35;
+            }
+
+            // Highlight thẻ đang đọc
+            const cardId = `card-${role}-${rowIndex}`;
+            const cardEl = document.getElementById(cardId);
+
+            utterance.onstart = () => {
+                document.getElementById('voiceStatus').classList.remove('hidden');
+                if (cardEl) {
+                    cardEl.classList.add(role === 'A' ? 'speaking-active' : 'speaking-active-b');
+                    if (isChain) {
+                        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }
+            };
+
+            utterance.onend = () => {
+                clearActiveHighlights();
+                if (isPlayingAll && isChain) {
+                    currentPlayIndex++;
+                    if (currentPlayIndex < playAllQueue.length) {
+                        setTimeout(() => {
+                            if (isPlayingAll) {
+                                const next = playAllQueue[currentPlayIndex];
+                                speakLine(next.role, next.rowIndex, true);
+                            }
+                        }, 450); // Nghỉ nhịp 0.45s giữa 2 lượt nói
+                    } else {
+                        stopPlayAll();
+                    }
+                }
+            };
+
+            utterance.onerror = () => {
+                clearActiveHighlights();
+                if (isPlayingAll) stopPlayAll();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Bật/Tắt chế độ nghe toàn bộ hội thoại
+        function togglePlayAll() {
+            if (isPlayingAll) {
+                stopPlayAll();
+            } else {
+                startPlayAll();
+            }
+        }
+
+        function startPlayAll() {
+            const pairs = curriculumData[currentTopic].pairs;
+            playAllQueue = [];
+            pairs.forEach((pair, idx) => {
+                if (pair.a) playAllQueue.push({ role: 'A', rowIndex: idx });
+                if (pair.b) playAllQueue.push({ role: 'B', rowIndex: idx });
+            });
+
+            if (playAllQueue.length === 0) return;
+
+            isPlayingAll = true;
+            currentPlayIndex = 0;
+            
+            const btn = document.getElementById('playAllBtn');
+            btn.classList.remove('bg-amber-400', 'hover:bg-amber-500');
+            btn.classList.add('bg-rose-500', 'hover:bg-rose-600', 'text-white');
+            document.getElementById('playAllIcon').className = 'fa-solid fa-stop';
+            document.getElementById('playAllText').textContent = 'Dừng đọc';
+
+            speakLine(playAllQueue[0].role, playAllQueue[0].rowIndex, true);
+        }
+
+        function stopPlayAll() {
+            isPlayingAll = false;
+            window.speechSynthesis.cancel();
+            clearActiveHighlights();
+
+            const btn = document.getElementById('playAllBtn');
+            btn.classList.add('bg-amber-400', 'hover:bg-amber-500');
+            btn.classList.remove('bg-rose-500', 'hover:bg-rose-600', 'text-white');
+            document.getElementById('playAllIcon').className = 'fa-solid fa-play';
+            document.getElementById('playAllText').textContent = 'Nghe cả bài';
+        }
+
+        // Chuyển đổi giữa Unit 4 và Unit 5
+        function switchTopic(topicKey) {
+            stopPlayAll();
+            currentTopic = topicKey;
+
+            const tab4 = document.getElementById('tab-unit4');
+            const tab5 = document.getElementById('tab-unit5');
+            const u5Badge = document.getElementById('u5-badge');
+
+            if (topicKey === 'unit4') {
+                tab4.className = "topic-btn active flex items-center gap-3 p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 transition text-left";
+                tab4.querySelector('div:first-child').className = "w-10 h-10 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0";
+                
+                tab5.className = "topic-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white text-slate-700 transition text-left";
+                u5Badge.className = "w-10 h-10 rounded-lg bg-slate-200 text-slate-600 flex items-center justify-center font-bold shrink-0";
+            } else {
+                tab5.className = "topic-btn active flex items-center gap-3 p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 transition text-left";
+                u5Badge.className = "w-10 h-10 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0";
+
+                tab4.className = "topic-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-300 bg-white text-slate-700 transition text-left";
+                tab4.querySelector('div:first-child').className = "w-10 h-10 rounded-lg bg-slate-200 text-slate-600 flex items-center justify-center font-bold shrink-0";
+            }
+
+            renderDialogue();
+        }
+
+        // Cập nhật giao diện khi người dùng gõ tên mới
+        function updateNames() {
+            renderDialogue();
+        }
+
+        // Render danh sách các cặp câu hỏi - trả lời
+        function renderDialogue() {
+            const topic = curriculumData[currentTopic];
+            document.getElementById('currentTopicTitle').innerHTML = `
+                <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                ${topic.title}
+            `;
+
+            const container = document.getElementById('dialogueContainer');
+            container.innerHTML = '';
+
+            // Tiêu đề 2 cột trên màn hình lớn
+            const headerRow = document.createElement('div');
+            headerRow.className = "hidden md:grid md:grid-cols-2 gap-4 px-2 text-xs font-bold uppercase tracking-wider";
+            headerRow.innerHTML = `
+                <div class="text-blue-600 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question"></i> A – QUESTIONS (Học sinh A)
+                </div>
+                <div class="text-pink-600 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots"></i> B – ANSWERS (Học sinh B)
+                </div>
+            `;
+            container.appendChild(headerRow);
+
+            topic.pairs.forEach((pair, index) => {
+                const row = document.createElement('div');
+                row.className = "grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch";
+
+                // Thẻ A (Questions)
+                const textA = formatText(pair.a.template);
+                const colA = document.createElement('div');
+                colA.innerHTML = `
+                    <button id="card-A-${index}" onclick="speakLine('A', ${index})" 
+                        class="dialogue-card w-full h-full text-left bg-white hover:bg-blue-50/70 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 shadow-sm transition-all duration-200 flex items-start justify-between gap-3 group cursor-pointer">
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-blue-600 group-hover:text-white transition">
+                                A
+                            </span>
+                            <div>
+                                <span class="md:hidden text-[10px] font-bold uppercase text-blue-500 block mb-0.5">A - Question</span>
+                                <p class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed">${textA}</p>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-blue-600 text-slate-500 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-volume-high text-sm"></i>
+                        </div>
+                    </button>
+                `;
+                row.appendChild(colA);
+
+                // Thẻ B (Answers)
+                const colB = document.createElement('div');
+                if (pair.b) {
+                    const textB = formatText(pair.b.template);
+                    colB.innerHTML = `
+                        <button id="card-B-${index}" onclick="speakLine('B', ${index})" 
+                            class="dialogue-card w-full h-full text-left bg-white hover:bg-pink-50/70 border-2 border-slate-200 hover:border-pink-400 rounded-2xl p-4 shadow-sm transition-all duration-200 flex items-start justify-between gap-3 group cursor-pointer">
+                            <div class="flex items-start gap-3">
+                                <span class="w-8 h-8 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-pink-600 group-hover:text-white transition">
+                                    B
+                                </span>
+                                <div>
+                                    <span class="md:hidden text-[10px] font-bold uppercase text-pink-500 block mb-0.5">B - Answer</span>
+                                    <p class="text-slate-800 font-medium text-sm sm:text-base leading-relaxed">${textB}</p>
+                                </div>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-pink-600 text-slate-500 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </div>
+                        </button>
+                    `;
+                } else {
+                    // Ô trống ở dòng cuối Unit 5
+                    colB.innerHTML = `<div class="hidden md:block h-full rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50"></div>`;
+                }
+                row.appendChild(colB);
+
+                container.appendChild(row);
+            });
+        }
+
+        // Khởi chạy lần đầu
+        window.onload = () => {
+            renderDialogue();
+        };
+    </script>
+</body>
+</html>
